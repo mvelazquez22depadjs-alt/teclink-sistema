@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | TecLink ITQ</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        .topbar {
+            background: #1A2B5F;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #E87722;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            background: #E87722;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #1A2B5F;
+        }
+
+        .tab.active {
+            background: #1A2B5F;
+            color: white;
+            border-color: #1A2B5F;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #1A2B5F;
+        }
+
+        .form-inline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        .form-inline input,
+        .form-inline textarea,
+        .form-inline select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .form-inline textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-primary {
+            background: #E87722;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #C55F0F;
+        }
+
+        .list-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item h4 {
+            margin: 0 0 5px 0;
+            color: #1A2B5F;
+        }
+
+        .list-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .badge-urgente {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .badge-info {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .btn-delete {
+            background: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #FFCDD2;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-delete:hover {
+            background: #C62828;
+            color: white;
+        }
+
+        .doc-link {
+            background: #eee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: #1A2B5F;
+            margin-right: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <h1>Panel de Administración - TecLink ITQ</h1>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <span id="user-name">Cargando...</span>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" onclick="cambiarTab('avisos', this)">📢 Avisos</div>
+            <div class="tab" onclick="cambiarTab('enlaces', this)">🔗 Enlaces</div>
+            <div class="tab" onclick="cambiarTab('expedientes', this)">📁 Expedientes</div>
+        </div>
+
+        <!-- SECCIÓN AVISOS -->
+        <div id="sec-avisos">
+            <div class="card">
+                <h2>Publicar Nuevo Aviso</h2>
+                <div class="form-inline">
+                    <input type="text" id="aviso-titulo" placeholder="Título del aviso">
+                    <textarea id="aviso-contenido" placeholder="Contenido del aviso..."></textarea>
+                    <select id="aviso-tipo">
+                        <option value="info">Informativo</option>
+                        <option value="urgente">Urgente</option>
+                    </select>
+                    <button class="btn-primary" onclick="publicarAviso()">Publicar Aviso</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Avisos Publicados</h2>
+                <div id="lista-avisos">Cargando avisos...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN ENLACES -->
+        <div id="sec-enlaces" style="display: none;">
+            <div class="card">
+                <h2>Enlaces Registrados</h2>
+                <div id="lista-enlaces">Cargando enlaces...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN EXPEDIENTES -->
+        <div id="sec-expedientes" style="display: none;">
+            <div class="card">
+                <h2>Gestión de Expedientes y Documentos</h2>
+                <div id="lista-expedientes">Cargando expedientes...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function verificarSesion() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error('No autenticado');
+                const data = await res.json();
+                if (data.user.rol !== 'admin') { window.location.href = '/alumno'; return; }
+                document.getElementById('user-name').textContent = data.user.nombre;
+                cargarAvisos();
+                cargarEnlaces();
+                cargarExpedientes();
+            } catch (error) { window.location.href = '/login.html'; }
+        }
+
+        async function cerrarSesion() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login.html';
+        }
+
+        function cambiarTab(tab, element) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('sec-avisos').style.display = tab === 'avisos' ? 'block' : 'none';
+            document.getElementById('sec-enlaces').style.display = tab === 'enlaces' ? 'block' : 'none';
+            document.getElementById('sec-expedientes').style.display = tab === 'expedientes' ? 'block' : 'none';
+        }
+
+        async function cargarAvisos() {
+            const div = document.getElementById('lista-avisos');
+            try {
+                const res = await fetch('/api/avisos');
+                const avisos = await res.json();
+                if (avisos.length === 0) { div.innerHTML = '<p>No hay avisos publicados.</p>'; return; }
+                div.innerHTML = avisos.map(a => `
+                    <div class="list-item">
+                        <div>
+                            <h4>${a.titulo} <span class="badge badge-${a.tipo}">${a.tipo.toUpperCase()}</span></h4>
+                            <p>${a.contenido}</p>
+                        </div>
+                        <button class="btn-delete" onclick="eliminarAviso(${a.id})">Eliminar</button>
+                    </div>
+                `).join('');
+            } catch (error) { div.innerHTML = '<p style="color:red">Error al cargar avisos.</p>'; }
+        }
+
+        async function publicarAviso() {
+            const titulo = document.getElementById('aviso-titulo').value.trim();
+            const contenido = document.getElementById('aviso-contenido').value.trim();
+            const tipo = document.getElementById('aviso-tipo').value;
+            if (!titulo || !contenido) return alert('Llena todos los campos');
+            try {
+                const res = await fetch('/api/avisos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ titulo, contenido, tipo }) });
+                if (res.ok) {
+                    document.getElementById('aviso-titulo').value = '';
+                    document.getElementById('aviso-contenido').value = '';
+                    cargarAvisos();
+                }
+            } catch (error) { alert('Error al publicar'); }
+        }
+
+        async function eliminarAviso(id) {
+            if (!confirm('¿Eliminar aviso?')) return;
+            await fetch(`/api/avisos/${id}`, { method: 'DELETE' });
+            cargarAvisos();
+        }
+
+        async function cargarEnlaces() {
+            const div = document.getElementById('lista-enlaces');
+            try {
+                const res = await fetch('/api/enlaces');
+                const enlaces = await res.json();
+                div.innerHTML = enlaces.map(e => `
+                    <div class="list-item">
+                        <div>
+                            <h4>${e.categoria_icono || '🔗'} ${e.titulo}</h4>
+                            <p>${e.descripcion}</p>
+                            <small><a href="${e.url}" target="_blank" style="color:#E87722">${e.url}</a></small>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) { div.innerHTML = '<p style="color:red">Error al cargar enlaces.</p>'; }
+        }
+
+        async function cargarExpedientes() {
+            const div = document.getElementById('lista-expedientes');
+            try {
+                const res = await fetch('/api/expedientes/admin/todos');
+                const expedientes = await res.json();
+                if (expedientes.length === 0) { div.innerHTML = '<p>No hay trámites registrados.</p>'; return; }
+
+                div.innerHTML = expedientes.map(e => `
+                    <div class="list-item" style="align-items:flex-start; flex-direction: column; gap: 10px;">
+                        <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <h4>${e.alumno_nombre} <small>(${e.matricula || 'Sin matrícula'})</small></h4>
+                                <p><strong>Trámite:</strong> ${e.tipo_tramite} | <strong>Empresa:</strong> ${e.empresa}</p>
+                            </div>
+                            <span class="badge badge-info">${e.estatus}</span>
+                        </div>
+                        
+                        <div style="width:100%; background:#f9f9f9; padding:10px; border-radius:6px;">
+                            <strong>Documentos subidos:</strong>
+                            ${e.documentos.length === 0 ? '<span style="color:#999;">Sin documentos</span>' :
+                        e.documentos.map(d => `<a href="${d.ruta_archivo}" target="_blank" class="doc-link">📄 ${d.nombre_archivo}</a>`).join('')
+                    }
+                        </div>
+
+                        <div style="width:100%; display:flex; gap:10px; margin-top:10px;">
+                            <div style="flex:1;">
+                                <label style="font-size:0.8rem; font-weight:bold;">Observaciones / Correcciones:</label>
+                                <textarea id="obs-${e.id}" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; min-height:60px;" placeholder="Ej. El documento está borroso, vuelve a subirlo...">${e.observaciones || ''}</textarea>
+                            </div>
+                            <div style="width:200px; display:flex; flex-direction:column; gap:5px;">
+                                <label style="font-size:0.8rem; font-weight:bold;">Estatus:</label>
+                                <select id="est-${e.id}" style="padding:8px; border-radius:6px; border:1px solid #ccc; width:100%;">
+                                    <option value="Registrado" ${e.estatus === 'Registrado' ? 'selected' : ''}>1. Registrado</option>
+                                    <option value="Anteproyecto" ${e.estatus === 'Anteproyecto' ? 'selected' : ''}>2. Anteproyecto</option>
+                                    <option value="Con observaciones" ${e.estatus === 'Con observaciones' ? 'selected' : ''}>⚠️ Con observaciones</option>
+                                    <option value="En curso" ${e.estatus === 'En curso' ? 'selected' : ''}>3. En curso</option>
+                                    <option value="Acreditado" ${e.estatus === 'Acreditado' ? 'selected' : ''}>4. Acreditado</option>
+                                </select>
+                                <button class="btn-primary" style="padding:8px; margin-top:5px;" onclick="guardarRevision(${e.id})">Guardar Revisión</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) { div.innerHTML = '<p style="color:red">Error al cargar expedientes.</p>'; }
+        }
+
+        async function guardarRevision(id) {
+            const nuevoEstatus = document.getElementById(`est-${id}`).value;
+            const observaciones = document.getElementById(`obs-${id}`).value;
+
+            try {
+                const res = await fetch(`/api/expedientes/admin/${id}/estatus`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estatus: nuevoEstatus, observaciones })
+                });
+                if (res.ok) {
+                    alert('✅ Revisión guardada correctamente');
+                    cargarExpedientes();
+                }
+            } catch (error) { alert('❌ Error al guardar'); }
+        }
+
+        verificarSesion();
+    </script>
+</body>
+
+</html>

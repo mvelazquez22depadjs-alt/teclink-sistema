@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Alumno | TecLink ITQ</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        .topbar {
+            background: #1A2B5F;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #E87722;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .btn-logout {
+            background: #E87722;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #1A2B5F;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background: #1A2B5F;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #0F1A3D;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ddd;
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: #f4f6fa;
+            padding: 0 10px;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .step.active .step-circle {
+            background: #E87722;
+            box-shadow: 0 0 10px rgba(232, 119, 34, 0.5);
+        }
+
+        .step.active p {
+            color: #E87722;
+            font-weight: bold;
+        }
+
+        .step p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #777;
+        }
+
+        .doc-item {
+            display: flex;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <h1>Mi Expediente - TecLink ITQ</h1>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <span id="user-name">Cargando...</span>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card" id="status-card" style="display: none;">
+            <h2>Estatus de mi Trámite</h2>
+
+            <!-- Alerta de observaciones -->
+            <div id="obs-alumno"
+                style="display:none; background:#FFF3E0; border-left:4px solid #E87722; padding:15px; margin-bottom:20px; border-radius:4px; color:#E65100; font-size:0.95rem;">
+                <!-- Aquí se inyectan las observaciones -->
+            </div>
+
+            <p><strong>Empresa/Dependencia:</strong> <span id="st-empresa"></span></p>
+            <p><strong>Asesor Interno:</strong> <span id="st-asesor"></span></p>
+
+            <div class="timeline">
+                <div class="step" id="step-1">
+                    <div class="step-circle">1</div>
+                    <p>Registrado</p>
+                </div>
+                <div class="step" id="step-2">
+                    <div class="step-circle">2</div>
+                    <p>Anteproyecto</p>
+                </div>
+                <div class="step" id="step-3">
+                    <div class="step-circle">3</div>
+                    <p>En Curso</p>
+                </div>
+                <div class="step" id="step-4">
+                    <div class="step-circle">4</div>
+                    <p>Acreditado</p>
+                </div>
+            </div>
+
+            <div id="docs-card" style="margin-top:30px; border-top:2px solid #eee; padding-top:20px;">
+                <h3>Mis Documentos</h3>
+                <div id="lista-docs" style="margin-bottom:15px;"></div>
+
+                <form id="form-doc" enctype="multipart/form-data" style="display:flex; gap:10px;">
+                    <input type="file" id="archivo" accept=".pdf" required
+                        style="flex:1; padding:8px; border:1px solid #ccc; border-radius:6px;">
+                    <button type="submit" class="btn-primary" style="width:auto; padding:8px 20px;">Subir PDF</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card" id="register-card" style="display: none;">
+            <h2>Registrar mi Servicio Social / Residencias</h2>
+            <p>Aún no has registrado tu trámite. Llena los datos para iniciar.</p>
+            <form id="form-expediente">
+                <div class="form-group">
+                    <label>Tipo de Trámite</label>
+                    <select id="tipo_tramite" required>
+                        <option value="Servicio Social">Servicio Social</option>
+                        <option value="Residencia Profesional">Residencia Profesional</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Empresa / Dependencia Receptora</label>
+                    <input type="text" id="empresa" required placeholder="Ej. Secretaría de Educación...">
+                </div>
+                <div class="form-group">
+                    <label>Nombre del Asesor Interno (Docente)</label>
+                    <input type="text" id="asesor_interno" required placeholder="Ej. Ing. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Nombre del Asesor Externo (Empresa)</label>
+                    <input type="text" id="asesor_externo" placeholder="Opcional">
+                </div>
+                <button type="submit" class="btn-primary">Iniciar Trámite</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function verificarSesion() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error('No auth');
+                const data = await res.json();
+                document.getElementById('user-name').textContent = data.user.nombre;
+                if (data.user.rol === 'admin') window.location.href = '/admin';
+                cargarExpediente();
+            } catch (error) { window.location.href = '/login.html'; }
+        }
+
+        async function cargarExpediente() {
+            const res = await fetch('/api/expedientes/mio');
+            const data = await res.json();
+
+            if (data) {
+                document.getElementById('status-card').style.display = 'block';
+                document.getElementById('register-card').style.display = 'none';
+                document.getElementById('st-empresa').textContent = data.empresa;
+                document.getElementById('st-asesor').textContent = data.asesor_interno;
+
+                // Mostrar Observaciones
+                const obsDiv = document.getElementById('obs-alumno');
+                if (data.observaciones) {
+                    obsDiv.style.display = 'block';
+                    obsDiv.innerHTML = `<strong>⚠️ Correcciones del Asesor:</strong><br>${data.observaciones}`;
+                } else {
+                    obsDiv.style.display = 'none';
+                }
+
+                // Timeline
+                let stepId = 'step-1';
+                if (data.estatus === 'Anteproyecto') stepId = 'step-2';
+                if (data.estatus === 'En curso' || data.estatus === 'Con observaciones') stepId = 'step-3';
+                if (data.estatus === 'Acreditado') stepId = 'step-4';
+                document.getElementById(stepId).classList.add('active');
+
+                // Documentos
+                const listaDocs = document.getElementById('lista-docs');
+                if (data.documentos.length === 0) {
+                    listaDocs.innerHTML = '<p style="color:#999;font-size:0.9rem;">Aún no has subido documentos.</p>';
+                } else {
+                    listaDocs.innerHTML = data.documentos.map(d => `
+                        <div class="doc-item">
+                            <span>📄 ${d.nombre_archivo}</span>
+                            <div>
+                                <a href="${d.ruta_archivo}" target="_blank" style="color:#E87722; font-weight:bold; text-decoration:none; margin-right:15px;">Ver PDF</a>
+                                <button onclick="eliminarDocumento(${d.id})" style="background:#FFEBEE; color:#C62828; border:1px solid #FFCDD2; padding:4px 8px; border-radius:4px; cursor:pointer;">Eliminar</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } else {
+                document.getElementById('status-card').style.display = 'none';
+                document.getElementById('register-card').style.display = 'block';
+            }
+        }
+
+        async function eliminarDocumento(id) {
+            if (!confirm('¿Estás seguro de eliminar este documento? Podrás subir uno nuevo.')) return;
+            try {
+                const res = await fetch(`/api/expedientes/documento/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    alert('✅ Documento eliminado');
+                    cargarExpediente();
+                } else {
+                    alert('❌ Error al eliminar');
+                }
+            } catch (error) { alert('❌ Error'); }
+        }
+
+        document.getElementById('form-expediente').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = {
+                tipo_tramite: document.getElementById('tipo_tramite').value,
+                empresa: document.getElementById('empresa').value,
+                asesor_interno: document.getElementById('asesor_interno').value,
+                asesor_externo: document.getElementById('asesor_externo').value
+            };
+            const res = await fetch('/api/expedientes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            if (res.ok) { alert('✅ Trámite iniciado'); cargarExpediente(); } else { alert('❌ Error'); }
+        });
+
+        document.getElementById('form-doc').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('documento', document.getElementById('archivo').files[0]);
+
+            try {
+                const res = await fetch('/api/expedientes/subir-documento', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('✅ Documento subido');
+                    document.getElementById('archivo').value = '';
+                    cargarExpediente();
+                } else {
+                    alert('❌ ' + data.error);
+                }
+            } catch (error) { alert('❌ Error al subir'); }
+        });
+
+        async function cerrarSesion() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login.html';
+        }
+
+        verificarSesion();
+    </script>
+</body>
+
+</html>

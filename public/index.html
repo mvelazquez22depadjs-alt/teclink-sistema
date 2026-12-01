@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecLink ITQ | Servicio Social y Residencias</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- HEADER CON LOGOS OFICIALES -->
+    <header class="header"
+        style="background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000;">
+        <div class="container header-content"
+            style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo" style="display: flex; align-items: center; gap: 20px;">
+                <!-- Logo TecNM -->
+                <img src="img/logo-tecnm.png" onerror="this.src='https://www.facebook.com/CentrodeInformacionITQ/'"
+                    alt="TecNM" style="height: 60px; object-fit: contain;">
+
+                <!-- Separador vertical -->
+                <div style="height: 40px; width: 2px; background: #e0e0e0;"></div>
+
+                <!-- Logo ITQ Querétaro (Descargado de la web o redes) -->
+                <img src="img/logo-itq.png" onerror="this.style.display='none'" alt="ITQ Querétaro"
+                    style="height: 60px; object-fit: contain;">
+
+                <!-- Texto del Sistema -->
+                <div style="border-left: 2px solid #E87722; padding-left: 15px; margin-left: 5px;">
+                    <h1 style="color: #1A2B5F; margin: 0; font-size: 1.5rem; letter-spacing: 1px;">TecLink ITQ</h1>
+                    <p style="margin: 0; font-size: 0.85rem; color: #555; font-weight: 600;">Servicio Social y
+                        Residencias</p>
+                </div>
+            </div>
+
+            <nav style="display: flex; gap: 15px;">
+                <a href="/registro.html" class="btn-nav"
+                    style="background: transparent; color: #1A2B5F; border: 2px solid #1A2B5F; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">Registrarme</a>
+                <a href="/login.html" class="btn-nav"
+                    style="background: #E87722; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(232,119,34,0.3);">Iniciar
+                    Sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO VISUAL CON LA FACHADA DEL TEC -->
+    <section class="hero"
+        style="background: linear-gradient(135deg, rgba(26,43,95,0.85), rgba(46,74,139,0.7)), url('img/fachada.jpg') center/cover no-repeat; height: 65vh; display: flex; align-items: center; justify-content: center; position: relative;">
+        <!-- Fallback por si no descargaste la foto, usa esta de Unsplash (Campus universitario) -->
+        <style>
+            .hero {
+                background-image: linear-gradient(135deg, rgba(26, 43, 95, 0.85), rgba(46, 74, 139, 0.7)), url('img/fachada.jpg');
+            }
+
+            @media (max-width: 768px) {
+                .hero {
+                    background-image: linear-gradient(135deg, rgba(26, 43, 95, 0.85), rgba(46, 74, 139, 0.7)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+                }
+            }
+        </style>
+        <div class="container" style="text-align: center; position: relative; z-index: 2;">
+            <h2
+                style="font-size: 3.2rem; color: white; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); font-weight: 800;">
+                Bienvenido al TecNM Campus Querétaro
+            </h2>
+            <p
+                style="font-size: 1.25rem; color: #f0f0f0; max-width: 800px; margin: 0 auto 35px; text-shadow: 1px 1px 4px rgba(0,0,0,0.8); line-height: 1.6;">
+                Tu plataforma centralizada para el control y seguimiento de <strong>Servicio Social</strong> y
+                <strong>Residencias Profesionales</strong>.
+            </p>
+            <a href="/registro.html" class="btn-hero"
+                style="font-size: 1.2rem; padding: 15px 35px; background: #E87722; color: white; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 6px 20px rgba(232,119,34,0.5); transition: transform 0.3s;">
+                Comenzar mi trámite <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE REQUISITOS -->
+    <section class="section container" style="margin-top: -40px; position: relative; z-index: 3;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+            <!-- Tarjeta SS -->
+            <div class="enlace-card"
+                style="background: white; padding: 30px; border-radius: 15px; border-top: none; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div
+                        style="background: #e8f5e9; padding: 15px; border-radius: 50%; color: #2e7d32; font-size: 1.5rem;">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4 style="margin: 0; color: #1A2B5F; font-size: 1.2rem;">Servicio Social</h4>
+                </div>
+                <p style="color: #555; line-height: 1.6;">Para iniciar, debes tener un mínimo del <strong>70% de
+                        créditos</strong> (168 créditos) cubiertos y haber concluido el 50% de tu carrera.</p>
+            </div>
+
+            <!-- Tarjeta RP -->
+            <div class="enlace-card"
+                style="background: white; padding: 30px; border-radius: 15px; border-top: none; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-left: 6px solid #E87722;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div
+                        style="background: #fff3e0; padding: 15px; border-radius: 50%; color: #E87722; font-size: 1.5rem;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4 style="margin: 0; color: #1A2B5F; font-size: 1.2rem;">Residencias Profesionales</h4>
+                </div>
+                <p style="color: #555; line-height: 1.6;">Debes haber liberado el Servicio Social y contar con el
+                    <strong>80% de créditos</strong> (192 créditos) para iniciar tu anteproyecto.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDA ESTUDIANTIL (IMAGEN DE LOS ZORROS) -->
+    <section class="section container" style="margin-top: 40px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+            <div>
+                <h2 style="color: #1A2B5F; font-size: 2.2rem; margin-bottom: 20px;">¡Sé parte de los Zorros!</h2>
+                <p style="color: #555; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px;">
+                    En el ITQ no solo te formas académicamente, también vives la pasión por el deporte y la cultura.
+                    Nuestros equipos representativos, como los Zorros, siempre están buscando nuevos talentos.
+                </p>
+                <a href="https://zorroaccess.queretaro.tecnm.mx/" target="_blank" class="btn-hero"
+                    style="display: inline-block; background: #1A2B5F; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    Ver calendario de los Zorros <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+            <div
+                style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); height: 350px;">
+                <!-- Imagen de los Zorros (Descargada o de respaldo) -->
+                <img src="img/zorros.jpg"
+                    onerror="this.src='https://carlosparamo.com/wp-content/uploads/2025/03/zorros-volei2-1024x427.gif'"
+                    alt="Zorros ITQ" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE INSTALACIONES -->
+    <section class="section container" style="margin-top: 40px;">
+        <div class="section-title"
+            style="text-align: center; justify-content: center; color: #1A2B5F; font-size: 2rem; margin-bottom: 30px;">
+            🏛️ Conoce Nuestras Instalaciones</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 220px;">
+                <img src="img/campus1.jpg"
+                    onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtYVCm5GSEqesEPPnKrrGWhPvhIidiWjbVMFF0JftAeVB3J8JzPbiBhvs&s=10'"
+                    alt="Campus" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;"
+                    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 220px;">
+                <img src="img/campus2.jpg"
+                    onerror="this.src='https://www.eluniversalqueretaro.mx/resizer/v2/2Q5TBO4QFRB37HYHV4XXHWGC4Q.jpg?auth=90d279ff087c8852c74663ccc30986eeeb8710f0d35e18ad57640d6ecdaae12a&smart=true&width=1200&height=740'"
+                    alt="Estudiantes" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;"
+                    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 220px;">
+                <img src="img/campus3.jpg"
+                    onerror="this.src='https://carlosparamo.com/wp-content/uploads/2025/03/zorros-viejitos.gif'"
+                    alt="Biblioteca" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;"
+                    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECTORIO DE CARRERAS -->
+    <section class="section container"
+        style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 40px;">
+        <div class="section-title"
+            style="color: #1A2B5F; font-size: 1.8rem; border-bottom: 3px solid #E87722; padding-bottom: 10px; display: inline-block; margin-bottom: 30px;">
+            🎓 Oferta Educativa ITQ (12 Licenciaturas)
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+            <!-- ... (Aquí van las 12 tarjetas de carreras que ya tenías, están bien) ... -->
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-laptop-code" style="color: #1A2B5F;"></i> Ing. en Sistemas Computacionales</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-industry" style="color: #1A2B5F;"></i> Ing. Industrial</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-cogs" style="color: #1A2B5F;"></i> Ing. Mecánica</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-robot" style="color: #1A2B5F;"></i> Ing. Mecatrónica</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-bolt" style="color: #1A2B5F;"></i> Ing. Eléctrica</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-microchip" style="color: #1A2B5F;"></i> Ing. Electrónica</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-chart-line" style="color: #1A2B5F;"></i> Ing. en Gestión Empresarial</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-truck" style="color: #1A2B5F;"></i> Ing. en Logística</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-flask" style="color: #1A2B5F;"></i> Ing. en Materiales</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-brain" style="color: #1A2B5F;"></i> Ing. en Ciencia de Datos</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-memory" style="color: #1A2B5F;"></i> Ing. en Semiconductores</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #1A2B5F;"><i
+                    class="fas fa-drafting-compass" style="color: #1A2B5F;"></i> Arquitectura</div>
+        </div>
+    </section>
+
+    <!-- AVISOS -->
+    <section class="section container" style="margin-top: 40px;">
+        <div class="section-title"
+            style="color: #1A2B5F; font-size: 1.8rem; border-bottom: 3px solid #E87722; padding-bottom: 10px; display: inline-block; margin-bottom: 30px;">
+            📢 Avisos Oficiales
+        </div>
+        <div id="avisos-container" class="avisos-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+        style="background: #1A2B5F; color: white; padding: 50px 0 20px; margin-top: 60px; border-top: 5px solid #E87722;">
+        <div class="container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px;">
+            <div>
+                <img src="img/logo-tecnm.png"
+                    onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Logo_TecNM.png/200px-Logo_TecNM.png'"
+                    alt="Logo TecNM" style="height: 70px; margin-bottom: 20px; object-fit: contain; filter: none;">
+                <p style="font-size: 0.9rem; opacity: 0.8;">Tecnológico Nacional de México<br>Instituto Tecnológico de
+                    Querétaro</p>
+            </div>
+            <div>
+                <h4 style="color: #E87722; margin-bottom: 15px; font-size: 1.1rem;">Contacto</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;"><i class="fas fa-map-marker-alt"
+                        style="margin-right: 10px;"></i> Av. Tecnológico s/n Esq. Gral. Mariano Escobedo, Col. Centro,
+                    Querétaro, Qro.</p>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;"><i class="fas fa-phone"
+                        style="margin-right: 10px;"></i> (442) 227 4400</p>
+                <p style="font-size: 0.9rem; opacity: 0.8;"><i class="fas fa-envelope" style="margin-right: 10px;"></i>
+                    dir_queretaro@tecnm.mx</p>
+            </div>
+            <div>
+                <h4 style="color: #E87722; margin-bottom: 15px; font-size: 1.1rem;">Redes Oficiales</h4>
+                <a href="https://www.facebook.com/CentrodeInformacionITQ/" target="_blank"
+                    style="color: white; display: block; margin-bottom: 8px; text-decoration: none; opacity: 0.8;"><i
+                        class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook ITQ</a>
+                <a href="https://www.instagram.com/p/CuXy-uBrqXm/" target="_blank"
+                    style="color: white; display: block; margin-bottom: 8px; text-decoration: none; opacity: 0.8;"><i
+                        class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram ITQ</a>
+                <a href="https://scorestream.com/team/itq-zorros-287811" target="_blank"
+                    style="color: white; display: block; margin-bottom: 8px; text-decoration: none; opacity: 0.8;"><i
+                        class="fas fa-futbol" style="margin-right: 10px;"></i> Zorros ITQ</a>
+            </div>
+        </div>
+        <div class="container"
+            style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <p style="opacity: 0.7; font-size: 0.85rem;">© 2026 TecLink ITQ. Todos los derechos reservados. | Taller de
+                Desarrollo Ágil de Software</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cargar avisos
+        fetch('/api/avisos').then(r => r.json()).then(avisos => {
+            if (avisos.length === 0) {
+                document.getElementById('avisos-container').innerHTML = '<p style="color: #666;">No hay avisos nuevos por el momento.</p>';
+                return;
+            }
+            document.getElementById('avisos-container').innerHTML = avisos.map(a => `
+                <div class="aviso-card ${a.tipo}" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 5px solid ${a.tipo === 'urgente' ? '#C62828' : '#1A2B5F'};">
+                    <h4 style="color: #1A2B5F; margin-top: 0; margin-bottom: 10px;">${a.titulo}</h4>
+                    <p style="color: #555; font-size: 0.95rem; line-height: 1.5;">${a.contenido}</p>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+
+</html>

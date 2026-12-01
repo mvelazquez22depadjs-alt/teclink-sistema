@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | TecLink ITQ</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, rgba(26, 43, 95, 0.95), rgba(15, 26, 61, 0.95)), url('https://queretaro.tecnm.mx/wp-content/uploads/2024/02/ITQ-FACHADA.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .registro-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 450px;
+            border-top: 6px solid #1A2B5F;
+            text-align: center;
+        }
+
+        .registro-box h2 {
+            color: #1A2B5F;
+            margin-top: 0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background: #f9f9f9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #E87722;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(232, 119, 34, 0.2);
+        }
+
+        .btn-registro {
+            background: #1A2B5F;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-registro:hover {
+            background: #0F1A3D;
+        }
+
+        .btn-registro:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        #msg {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        .links {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .links a {
+            color: #1A2B5F;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="registro-box">
+        <h2>Crear Cuenta</h2>
+        <p style="color:#666;margin-bottom:25px;">Regístrate para dar seguimiento a tus trámites</p>
+        <form id="form-registro">
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="nombre" required>
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>Matrícula</label>
+                <input type="text" id="matricula" required>
+            </div>
+            <div class="form-group">
+                <label>Carrera</label>
+                <select id="carrera" required>
+                    <option value="">Selecciona tu carrera</option>
+                    <option value="Ing. en Sistemas Computacionales">Ing. en Sistemas Computacionales</option>
+                    <option value="Ing. en Informática">Ing. en Informática</option>
+                    <option value="Ing. en Gestión Empresarial">Ing. en Gestión Empresarial</option>
+                    <option value="Ing. Industrial">Ing. Industrial</option>
+                    <option value="Ing. Mecánica">Ing. Mecánica</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" required minlength="6">
+            </div>
+            <div id="msg"></div>
+            <button type="submit" class="btn-registro">Registrarme</button>
+        </form>
+        <div class="links">
+            <a href="/login.html">← Ya tengo cuenta</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('form-registro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const msg = document.getElementById('msg');
+
+            btn.textContent = 'Registrando...';
+            btn.disabled = true;
+            msg.textContent = '';
+            msg.style.color = '#C62828';
+
+            const body = {
+                nombre: document.getElementById('nombre').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                matricula: document.getElementById('matricula').value.trim(),
+                carrera: document.getElementById('carrera').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const res = await fetch('/api/auth/registro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || 'Error al registrar');
+
+                msg.style.color = '#2E7D32';
+                msg.textContent = '✅ Registro exitoso. Redirigiendo...';
+                setTimeout(() => window.location.href = '/login.html', 1500);
+
+            } catch (err) {
+                msg.textContent = err.message;
+                btn.textContent = 'Registrarme';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

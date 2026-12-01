@@ -1,0 +1,194 @@
+:root {
+    --azul: #1A2B5F;
+    --naranja: #E87722;
+    --blanco: #fff;
+    --negro: #111;
+    --gris: #f4f6f9;
+    --borde: #e0e4ea;
+    --sombra: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--gris);
+    color: var(--negro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER Y HERO (US001, US003) */
+.header {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid var(--naranja);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+}
+
+.btn-nav {
+    background: var(--naranja);
+    color: var(--blanco);
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg, rgba(26, 43, 95, 0.95), rgba(46, 74, 139, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+    color: var(--blanco);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    opacity: 0.9;
+}
+
+/* AVISOS Y CONVOCATORIAS (US006) */
+.section {
+    padding: 40px 0;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: var(--azul);
+    font-size: 1.5rem;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--naranja), transparent);
+}
+
+.avisos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.aviso-card {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid var(--naranja);
+    box-shadow: var(--sombra);
+}
+
+.aviso-card.urgente {
+    border-left-color: red;
+    background: #fff5f5;
+}
+
+/* BUSCADOR Y ENLACES (US001, US002, US005) */
+.buscador {
+    width: 100%;
+    max-width: 700px;
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: 2px solid var(--borde);
+    outline: none;
+    display: block;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+.enlaces-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.enlace-card {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--azul);
+    display: flex;
+    flex-direction: column;
+}
+
+.enlace-card.destacado {
+    border-top-color: var(--naranja);
+    background: #fffaf5;
+}
+
+.enlace-card h4 {
+    color: var(--azul);
+    margin-bottom: 8px;
+}
+
+.enlace-card p {
+    font-size: 0.9rem;
+    color: #555;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.btn-ir {
+    background: var(--azul);
+    color: var(--blanco);
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* RESPONSIVIDAD (US004) */
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .enlaces-grid,
+    .avisos-grid {
+        grid-template-columns: 1fr;
+    }
+}
